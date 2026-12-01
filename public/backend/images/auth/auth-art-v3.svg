@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract flowing shapes">
+  <defs>
+    <linearGradient id="v3bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee" />
+      <stop offset="0.45" stop-color="#1d4ed8" />
+      <stop offset="1" stop-color="#05103a" />
+    </linearGradient>
+    <linearGradient id="v3sheen" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="#7dd3fc" stop-opacity="0.25" />
+      <stop offset="1" stop-color="#020617" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="v3ribbon" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#bae6fd" stop-opacity="0.85" />
+      <stop offset="0.55" stop-color="#38bdf8" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#0c1a4d" stop-opacity="0.9" />
+    </linearGradient>
+    <radialGradient id="v3glow" cx="0.28" cy="0.2" r="0.75">
+      <stop offset="0" stop-color="#67e8f9" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#0ea5e9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="860" height="1000" fill="url(#v3bg)" />
+  <rect width="860" height="1000" fill="url(#v3glow)" />
+
+  <!-- Large sweeping torus-like form -->
+  <path d="M120 690 C 120 430, 330 250, 560 300 C 760 344, 830 520, 742 668 C 660 806, 452 858, 300 800 C 190 758, 120 740, 120 690 Z"
+        fill="url(#v3sheen)" opacity="0.9" />
+  <path d="M232 668 C 232 512, 356 402, 508 430 C 640 454, 690 570, 636 664 C 584 754, 452 788, 350 752 C 282 728, 232 706, 232 668 Z"
+        fill="#020617" opacity="0.55" />
+
+  <!-- Ribbon accent -->
+  <path d="M0 300 C 190 214, 372 246, 520 154 C 636 82, 720 40, 860 26 L 860 150 C 728 168, 640 214, 528 282 C 372 376, 196 372, 0 452 Z"
+        fill="url(#v3ribbon)" opacity="0.75" />
+
+  <!-- Soft highlight arc -->
+  <path d="M296 636 C 300 520, 386 452, 486 470 C 556 482, 592 540, 566 604"
+        fill="none" stroke="#e0f2fe" stroke-opacity="0.5" stroke-width="10" stroke-linecap="round" />
+</svg>

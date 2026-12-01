@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Subtle curved background">
+  <!-- Flat tonal panels only — no gradients. The curve reads as a soft
+       sweep because each band steps one shade, matching reference 2. -->
+  <rect width="1600" height="900" fill="#f7f7f6" />
+  <path d="M0 0 H1600 V96 C 1240 176, 1010 372, 900 900 H0 Z" fill="#f2f2f1" />
+  <path d="M0 0 H1180 C 1010 210, 872 470, 812 900 H0 Z" fill="#eeeeec" />
+  <path d="M0 210 C 300 196, 520 330, 604 900 H0 Z" fill="#f4f4f3" />
+</svg>

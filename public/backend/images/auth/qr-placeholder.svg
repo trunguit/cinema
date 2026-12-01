@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code placeholder">
+  <rect width="29" height="29" fill="#ffffff" />
+  <g fill="#000000">
+    <!-- Finder: top-left -->
+    <path d="M1 1h7v7H1z" />
+    <path d="M2 2h5v5H2z" fill="#ffffff" />
+    <path d="M3 3h3v3H3z" />
+    <!-- Finder: top-right -->
+    <path d="M21 1h7v7h-7z" />
+    <path d="M22 2h5v5h-5z" fill="#ffffff" />
+    <path d="M23 3h3v3h-3z" />
+    <!-- Finder: bottom-left -->
+    <path d="M1 21h7v7H1z" />
+    <path d="M2 22h5v5H2z" fill="#ffffff" />
+    <path d="M3 23h3v3H3z" />
+
+    <!-- Timing patterns -->
+    <path d="M9 6h1v1H9zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1z" />
+    <path d="M6 9h1v1H6zM6 11h1v1H6zM6 13h1v1H6zM6 15h1v1H6zM6 17h1v1H6zM6 19h1v1H6z" />
+
+    <!-- Data-like blocks (decorative — not a scannable code) -->
+    <path d="M10 10h3v3h-3zM15 9h2v2h-2zM19 10h2v2h-2zM24 10h3v2h-3z" />
+    <path d="M9 14h2v2H9zM13 15h3v2h-3zM18 14h2v3h-2zM22 15h2v2h-2zM26 14h2v3h-2z" />
+    <path d="M10 19h3v2h-3zM15 19h2v3h-2zM20 20h3v2h-3zM25 19h2v2h-2z" />
+    <path d="M9 24h2v3H9zM13 23h2v2h-2zM16 25h3v2h-3zM21 24h2v3h-2zM25 24h3v2h-3z" />
+    <path d="M11 8h1v1h-1zM17 12h1v1h-1zM23 13h1v1h-1zM12 17h1v1h-1zM20 17h1v1h-1z" />
+    <path d="M14 12h1v1h-1zM26 21h2v2h-2zM18 22h1v1h-1zM12 21h1v1h-1z" />
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Controllers\Backend;
+
+use App\Models\{{ name }};
+use App\Services\{{ name }}Service;
+
+/**
+ * List, search, trash, create, edit, order and status come from AdminController.
+ * Override a hook only to change the module, for example:
+ *
+ *  - detailFields()   fields of each language (name, desc_short, description...)
+ *  - settingsFields() + settingsRules()   extra inputs of the "Cài đặt" panel
+ *  - columns()        extra columns in the list
+ *  - blockingReason() stop a permanent delete while the record is still used
+ */
+class {{ name }}Controller extends AdminController
+{
+    protected string $model = {{ name }}::class;
+
+    protected string $module = '{{ module }}';
+
+    protected string $label = '{{ label }}';
+
+    protected string $itemLabel = '{{ item }}';
+
+    protected string $service = {{ name }}Service::class;
+
+    protected bool $seo = {{ seo }};
+}

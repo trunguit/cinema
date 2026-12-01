@@ -1,0 +1,44 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\{{ name }};
+use App\Models\User;
+use App\Services\{{ name }}Service;
+use Database\Seeders\LanguageSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+/**
+ * {{ label }} is a template module: its records are created by a seeder or
+ * migration, and the admin only edits, orders and shows or hides them.
+ */
+class {{ name }}ManagementTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(LanguageSeeder::class);
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+    }
+
+    public function test_admin_can_edit_a_fixed_record_but_not_add_or_delete_it(): void
+    {
+        ${{ variable }} = app({{ name }}Service::class)->persist(new {{ name }}, ['details' => ['vi' => ['name' => 'Khối cố định']]]);
+
+        $this->get(route('{{ routePrefix }}Index'))->assertOk()->assertSeeText('Khối cố định');
+        $this->get(route('{{ routePrefix }}Edit', ${{ variable }}))->assertOk()->assertSee('Khối cố định');
+        $this->put(route('{{ routePrefix }}Update', ${{ variable }}), ['details' => ['vi' => ['name' => 'Khối đã sửa']]])
+            ->assertRedirect(route('{{ routePrefix }}Index'));
+        $this->assertDatabaseHas('{{ descriptionTable }}', ['record_id' => ${{ variable }}->id, 'name' => 'Khối đã sửa']);
+
+        $this->patch(route('{{ routePrefix }}UpdateSettings', ${{ variable }}), ['status' => 0])->assertRedirect();
+        $this->assertSame(0, ${{ variable }}->refresh()->status);
+
+        $this->assertFalse(\Illuminate\Support\Facades\Route::has('{{ routePrefix }}Create'));
+        $this->assertFalse(\Illuminate\Support\Facades\Route::has('{{ routePrefix }}Destroy'));
+    }
+}

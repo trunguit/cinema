@@ -1,0 +1,91 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\{{ name }};
+use App\Models\User;
+use Database\Seeders\LanguageSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class {{ name }}ManagementTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(LanguageSeeder::class);
+    }
+
+    public function test_only_permitted_admins_open_the_module(): void
+    {
+        $this->get(route('{{ routePrefix }}Index'))->assertRedirect(route('login'));
+        $this->actingAs(User::factory()->create(['is_admin' => true, 'permissions' => ['unrelated']]))
+            ->get(route('{{ routePrefix }}Index'))->assertForbidden();
+        $this->actingAs(User::factory()->create(['is_admin' => true]))
+            ->get(route('{{ routePrefix }}Index'))->assertOk()->assertSeeText('{{ label }}');
+    }
+
+    public function test_admin_manages_a_record_with_translations(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $this->get(route('{{ routePrefix }}Create'))->assertOk();
+
+        $this->post(route('{{ routePrefix }}Store'), ['details' => ['vi' => ['name' => ''], 'en' => ['name' => 'Only English']]])
+            ->assertSessionHasErrors('details.vi.name');
+
+        $this->post(route('{{ routePrefix }}Store'), ['details' => ['vi' => ['name' => 'Mẫu thử'], 'en' => ['name' => 'Sample']]])
+            ->assertRedirect(route('{{ routePrefix }}Index'));
+
+        ${{ variable }} = {{ name }}::query()->sole();
+        $this->assertDatabaseHas('{{ descriptionTable }}', ['record_id' => ${{ variable }}->id, 'language_code' => 'vi', 'slug' => 'mau-thu']);
+        $this->assertDatabaseHas('{{ descriptionTable }}', ['record_id' => ${{ variable }}->id, 'language_code' => 'en', 'slug' => 'sample']);
+        $this->get(route('{{ routePrefix }}Index', ['name' => 'Mẫu']))->assertOk()->assertSeeText('Mẫu thử');
+        $this->get(route('{{ routePrefix }}Edit', ${{ variable }}))->assertOk()->assertSee('Mẫu thử');
+
+        $this->put(route('{{ routePrefix }}Update', ${{ variable }}), ['status' => 0, 'sort_order' => 3, 'details' => ['vi' => ['name' => 'Mẫu mới']]])
+            ->assertRedirect(route('{{ routePrefix }}Index'));
+        $this->assertSame(0, ${{ variable }}->refresh()->status);
+        $this->assertSame(3, ${{ variable }}->sort_order);
+        $this->assertDatabaseMissing('{{ descriptionTable }}', ['record_id' => ${{ variable }}->id, 'language_code' => 'en']);
+
+        $this->patch(route('{{ routePrefix }}UpdateSettings', ${{ variable }}), ['status' => 1])->assertRedirect();
+        $this->assertSame(1, ${{ variable }}->refresh()->status);
+    }
+
+    public function test_record_moves_to_trash_and_comes_back_or_is_deleted_for_good(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $this->post(route('{{ routePrefix }}Store'), ['details' => ['vi' => ['name' => 'Cần xóa']]]);
+        ${{ variable }} = {{ name }}::query()->sole();
+
+        $this->delete(route('{{ routePrefix }}Destroy', ${{ variable }}))->assertRedirect();
+        $this->assertSoftDeleted(${{ variable }});
+        $this->get(route('{{ routePrefix }}Trash'))->assertOk()->assertSeeText('Cần xóa');
+        $this->get(route('{{ routePrefix }}Edit', ${{ variable }}))->assertNotFound();
+
+        $this->patch(route('{{ routePrefix }}Restore', ${{ variable }}))->assertRedirect();
+        $this->assertNotSoftDeleted(${{ variable }});
+
+        $this->delete(route('{{ routePrefix }}ForceDestroy', ${{ variable }}))->assertNotFound();
+        $this->delete(route('{{ routePrefix }}Destroy', ${{ variable }}));
+        $this->delete(route('{{ routePrefix }}ForceDestroy', ${{ variable }}))->assertRedirect();
+        $this->assertDatabaseMissing('{{ table }}', ['id' => ${{ variable }}->id]);
+        $this->assertDatabaseCount('{{ descriptionTable }}', 0);
+    }
+
+    public function test_records_can_be_reordered(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        foreach (['Một', 'Hai', 'Ba'] as $name) {
+            $this->post(route('{{ routePrefix }}Store'), ['details' => ['vi' => ['name' => $name]]]);
+        }
+
+        $ids = {{ name }}::query()->orderBy('sort_order')->pluck('id')->all();
+        $this->patch(route('{{ routePrefix }}Reorder'), ['moved_id' => $ids[2], 'target_id' => $ids[0], 'place_after' => 0])->assertRedirect();
+
+        $this->assertSame([$ids[2], $ids[0], $ids[1]], {{ name }}::query()->orderBy('sort_order')->pluck('id')->all());
+    }
+}

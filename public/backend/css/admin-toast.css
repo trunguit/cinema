@@ -1,0 +1,21 @@
+.admin-toast {
+    position: fixed;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    max-width: min(24rem, calc(100vw - 2rem));
+    padding: .5rem .625rem .5rem .875rem;
+    color: var(--color-text, #17202c);
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #dce2e7);
+    border-radius: .75rem;
+    box-shadow: 0 8px 28px #18273826;
+    font-size: .875rem;
+}
+.admin-toast p { display: flex; align-items: center; gap: .625rem; overflow-wrap: anywhere; }
+.admin-toast .ph-check-circle { color: #16835b; font-size: 1.25rem; }
+.admin-toast button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border-radius: .5rem; cursor: pointer; }
+.admin-toast button:hover { background: var(--color-subtle, #f1f4f6); }
