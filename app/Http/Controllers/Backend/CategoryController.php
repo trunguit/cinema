@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Language;
 use App\Models\News;
@@ -94,6 +95,10 @@ class CategoryController extends AdminController
         if (Category::query()->withTrashed()->where('parent_id', $record->getKey())->exists()
             || News::query()->withTrashed()->where('category_id', $record->getKey())->exists()) {
             return 'Danh mục còn danh mục con hoặc bài viết. Hãy chuyển chúng sang danh mục khác trước khi xóa vĩnh viễn.';
+        }
+
+        if (Banner::query()->withTrashed()->where('category_id', $record->getKey())->exists()) {
+            return 'Danh mục còn banner. Hãy xóa hoặc chuyển banner sang trang khác trước khi xóa vĩnh viễn.';
         }
 
         return null;

@@ -3,6 +3,8 @@
 @php
     $formId = $module.'-form';
     $indexUrl = route($routePrefix.'Index', $persistent);
+    $contentFields = collect($settingsFields)->where('placement', 'content');
+    $sideFields = collect($settingsFields)->where('placement', '!=', 'content');
 @endphp
 
 @section('title', $record->exists ? 'Sửa '.$itemLabel : 'Thêm '.$itemLabel)
@@ -76,6 +78,16 @@
                     @endforeach
                 </div>
             @endforeach
+
+            @if ($contentFields->isNotEmpty())
+                <div class="grid gap-4 border-t border-border p-4 sm:grid-cols-2 sm:p-5">
+                    @foreach ($contentFields as $field)
+                        <div @class(['sm:col-span-2' => ! empty($field['wide'])])>
+                            @include('backend.partials.setting_field', ['field' => $field])
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </section>
 
         <div class="grid gap-4">
@@ -84,7 +96,7 @@
                     <h2 id="{{ $module }}-settings" class="text-base font-semibold text-heading">Cài đặt</h2>
                 </div>
                 <div class="grid gap-4 p-4 sm:p-5">
-                    @foreach ($settingsFields as $field)
+                    @foreach ($sideFields as $field)
                         @include('backend.partials.setting_field', ['field' => $field])
                     @endforeach
                     <div class="grid gap-2">

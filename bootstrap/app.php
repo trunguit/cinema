@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Middleware\SetFrontendLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withCommands([__DIR__.'/../app/Admin/Console'])
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['frontend.locale' => SetFrontendLocale::class]);
+        $middleware->preventRequestForgery(except: ['sepay/webhook']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

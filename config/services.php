@@ -28,6 +28,24 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    /*
+     * Bank account that receives ticket payments, drawn as a VietQR code
+     * (img.vietqr.io). `bank` is the bank's short name or BIN, e.g. VCB, MB, 970436.
+     */
+    'vietqr' => [
+        'bank' => env('VIETQR_BANK'),
+        'account' => env('VIETQR_ACCOUNT'),
+        'account_name' => env('VIETQR_ACCOUNT_NAME'),
+    ],
+
+    /*
+     * SePay webhook (POST /sepay/webhook). The API key chosen when creating the
+     * webhook on my.sepay.vn; empty refuses every call.
+     */
+    'sepay' => [
+        'webhook_key' => env('SEPAY_WEBHOOK_KEY'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

@@ -19,7 +19,7 @@
 
       <!-- Mobile Navigation -->
       <nav class="flex-1 overflow-y-auto p-4 space-y-1">
-          @include('backend.layouts.nav-items')
+          @include('backend.layouts.nav-items', ['navPrefix' => 'mobile'])
       </nav>
 
       <!-- Mobile Footer — user block -->
@@ -60,7 +60,7 @@
 
       <!-- Navigation -->
       <nav class="flex-1 overflow-y-auto py-3 px-3 space-y-1">
-          @include('backend.layouts.nav-items')
+          @include('backend.layouts.nav-items', ['navPrefix' => 'desktop'])
       </nav>
 
       <!-- Footer (mini / collapsed state) — avatar only -->

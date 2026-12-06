@@ -150,8 +150,14 @@ class LanguageManagementTest extends TestCase
 
     public function test_a_disabled_language_is_hidden_on_the_frontend_but_kept_in_the_admin(): void
     {
+        $home = Category::query()->create(['parent_id' => 0, 'template' => 'home', 'status' => 1]);
+        $home->descriptions()->createMany([
+            ['language_code' => 'vi', 'name' => 'Trang chủ', 'slug' => 'trang-chu'],
+            ['language_code' => 'en', 'name' => 'Home', 'slug' => 'home'],
+        ]);
+
         $this->get('/')->assertOk()->assertSee('lang="vi"', false)->assertSee('hreflang="en"', false);
-        $this->get('/en')->assertOk()->assertSee('lang="en"', false);
+        $this->get('/home.html')->assertOk()->assertSee('lang="en"', false);
         $this->get('/vi')->assertNotFound();
         $this->get('/xx')->assertNotFound();
 
@@ -159,7 +165,7 @@ class LanguageManagementTest extends TestCase
         $english = Language::query()->where('code', 'en')->firstOrFail();
         $this->patch(route('languagesUpdateSettings', $english), ['status' => 0])->assertRedirect();
 
-        $this->get('/en')->assertNotFound();
+        $this->get('/home.html')->assertNotFound();
         $this->get('/')->assertOk()->assertDontSee('hreflang="en"', false);
         $this->get(route('newsCreate'))->assertOk()->assertSee('name="details[en][name]"', false);
         $this->assertSame(['vi', 'en'], Language::backend()->keys()->all());

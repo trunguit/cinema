@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Admin\AdminRoutes;
 use App\Models\Language;
 use App\Models\User;
+use App\Services\UrlService;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
@@ -19,7 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // One instance per request so the root categories it looks up are cached.
+        $this->app->scoped(UrlService::class);
     }
 
     /**
@@ -43,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
                 'language' => app()->getLocale(),
                 'languages' => Language::frontend(),
                 'mainLanguageCode' => Language::mainCode(),
+                'homeUrl' => app(UrlService::class)->home(app()->getLocale()) ?? route('home'),
             ]);
         });
 

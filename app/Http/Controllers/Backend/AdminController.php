@@ -58,6 +58,11 @@ abstract class AdminController extends Controller
     /** Blade folder of the module; falls back to the generic `backend.crud` views. */
     protected ?string $viewPath = null;
 
+    protected function messages(): array
+    {
+        return [];
+    }
+
     /** Show the SEO tab (slug and meta fields). */
     protected bool $seo = true;
 
@@ -350,9 +355,6 @@ abstract class AdminController extends Controller
         ]);
     }
 
-    /**
-     * @return Model
-     */
     protected function findRecord(string $id, bool $trashed = false, bool $lock = false): Model
     {
         $query = $this->model::query();
@@ -382,6 +384,7 @@ abstract class AdminController extends Controller
     {
         $validated = $request->validate($this->rules(), [
             'details.*.name.required' => 'Bạn chưa nhập tên '.$this->itemLabel.'.',
+            ...$this->messages(),
         ]);
 
         $validated['details'] = array_filter($validated['details'], fn (array $detail): bool => filled($detail['name'] ?? null));

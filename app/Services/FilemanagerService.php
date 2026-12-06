@@ -54,8 +54,7 @@ class FilemanagerService
     public function totals(): array
     {
         return $this->synchronized(function (): array {
-            $images = array_filter($this->disk->allFiles(self::ORIGINALS), fn (string $path): bool =>
-                $this->isSafePath(Str::after($path, self::ORIGINALS.'/'))
+            $images = array_filter($this->disk->allFiles(self::ORIGINALS), fn (string $path): bool => $this->isSafePath(Str::after($path, self::ORIGINALS.'/'))
                 && in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), self::IMAGE_TYPES, true)
             );
 
@@ -140,6 +139,32 @@ class FilemanagerService
         $original = self::ORIGINALS.'/'.$relative;
         if (! $this->folderExists($folder) || is_link($this->disk->path($original)) || ! $this->disk->fileExists($original)) {
             return null;
+        }
+
+        return $this->publicUrl($original);
+    }
+
+    /**
+     * Full-size URL of an image of the media library for the public site:
+     * its `.webp` copy when one was generated, otherwise the original.
+     * Never the thumbnail (that one is only for the admin previews). Null
+     * when the path is unsafe or the file is gone.
+     */
+    public function imageUrl(string $relative): ?string
+    {
+        if (! $this->isSafePath($relative) || ! in_array(strtolower(pathinfo($relative, PATHINFO_EXTENSION)), self::IMAGE_TYPES, true)) {
+            return null;
+        }
+
+        $folder = str_contains($relative, '/') ? Str::beforeLast($relative, '/') : '';
+        $original = self::ORIGINALS.'/'.$relative;
+        if (! $this->folderExists($folder) || is_link($this->disk->path($original)) || ! $this->disk->fileExists($original)) {
+            return null;
+        }
+
+        $webp = $this->webpPath($relative);
+        if (! is_link($this->disk->path($webp)) && $this->disk->fileExists($webp)) {
+            return $this->publicUrl($webp);
         }
 
         return $this->publicUrl($original);

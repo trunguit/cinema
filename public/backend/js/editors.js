@@ -6,6 +6,7 @@
         Bold: 'bold', Italic: 'italic', Underline: 'underline',
         FontColor: 'fontColor', FontBackgroundColor: 'fontBackgroundColor',
         Alignment: 'alignment', Link: 'link', RemoveFormat: 'removeFormat',
+        SourceEditing: 'sourceEditing',
     };
     const full = {
         Heading: 'heading', FontFamily: 'fontFamily', FontSize: 'fontSize',
@@ -86,7 +87,7 @@
                 '|', 'alignment', 'bulletedList', 'numberedList', 'outdent', 'indent',
                 '|', 'link', 'filemanagerDocument', 'filemanagerImage', 'insertTable', 'mediaEmbed', 'blockQuote', 'code', 'codeBlock',
                 'horizontalLine', 'specialCharacters', '|', 'findAndReplace', 'sourceEditing']
-            : ['undo', 'redo', '|', 'bold', 'italic', 'underline', 'fontColor', 'fontBackgroundColor', 'alignment', 'link', 'filemanagerDocument', 'removeFormat'];
+            : ['undo', 'redo', '|', 'bold', 'italic', 'underline', 'fontColor', 'fontBackgroundColor', 'alignment', 'link', 'filemanagerDocument', 'removeFormat', '|', 'sourceEditing'];
 
         ck.ClassicEditor.create(textarea, {
             licenseKey: 'GPL',

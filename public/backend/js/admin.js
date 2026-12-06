@@ -277,3 +277,37 @@ document.querySelectorAll('form input[name^="details["][name$="[name]"]').forEac
             .replace(/^-|-$/g, '');
     });
 });
+
+/*
+ * Sidebar groups (`[data-nav-group]`, see nav-items.blade.php).
+ * Expanded sidebar: the trigger opens or closes the submenu in place.
+ * Collapsed sidebar: CSS shows the submenu as a flyout on hover/focus; it is
+ * `position: fixed` (the nav scrolls and would clip it), so it is placed here.
+ */
+(() => {
+    const isCollapsed = () => document.documentElement.classList.contains('sidebar-collapsed')
+        && window.matchMedia('(min-width: 992px)').matches;
+
+    document.querySelectorAll('[data-nav-group]').forEach((group) => {
+        const trigger = group.querySelector('[data-nav-trigger]');
+        const menu = group.querySelector('[data-nav-menu]');
+        if (!trigger || !menu) return;
+
+        trigger.addEventListener('click', () => {
+            if (isCollapsed()) return;
+            const open = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !open);
+            trigger.setAttribute('aria-expanded', String(open));
+        });
+
+        const placeFlyout = () => {
+            if (!isCollapsed()) return;
+            const rect = trigger.getBoundingClientRect();
+            menu.style.left = `${rect.right + 12}px`;
+            menu.style.top = `${rect.top}px`;
+        };
+
+        group.addEventListener('mouseenter', placeFlyout);
+        group.addEventListener('focusin', placeFlyout);
+    });
+})();

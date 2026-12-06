@@ -1,51 +1,132 @@
-@php
-    /**
-     * `$navigation` is an optional list of ['label' => ..., 'url' => ...] items a page can pass in.
-     * Language links use the main language at `/` and the others at `/{code}`.
-     */
-    $navigation = collect($navigation ?? []);
-    $homeUrl = $language === $mainLanguageCode ? route('home', absolute: false) : route('home.locale', $language, absolute: false);
-    $languageUrl = fn (string $code): string => $code === $mainLanguageCode ? route('home', absolute: false) : route('home.locale', $code, absolute: false);
-@endphp
-<header class="site-header" id="dau-trang">
-    <div class="shell header-inner">
-        <a class="brand" href="{{ $homeUrl }}">
-            <img class="brand-logo" src="{{ asset('backend/images/logo.png') }}" alt="" width="40" height="40">
-            <span>{{ config('app.name') }}</span>
-        </a>
-        <nav class="desktop-nav" aria-label="Main navigation">
-            @foreach ($navigation as $item)
-                <a href="{{ $item['url'] }}" @if (! empty($item['active'])) aria-current="page" @endif>{{ $item['label'] }}</a>
-            @endforeach
-        </nav>
-        @if ($languages->count() > 1)
-            <div class="language-switch" role="group" aria-label="Language">
-                @foreach ($languages as $code => $item)
-                    @if ($language === $code)
-                        <span class="language-active" lang="{{ $code }}" aria-current="true" aria-label="{{ $item->name }}">{{ strtoupper($code) }}</span>
-                    @else
-                        <a lang="{{ $code }}" href="{{ $languageUrl($code) }}" hreflang="{{ $code }}" aria-label="{{ $item->name }}">{{ strtoupper($code) }}</a>
-                    @endif
-                @endforeach
+<header class="header-section">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="{{ asset('frontend/assets/images/logo/logo.png') }}" alt="logo">
+                    </a>
+                </div>
+                <ul class="menu">
+                    <li>
+                        <a href="#0" class="active">Home</a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="#0" class="active">Home One</a>
+                            </li>
+                            <li>
+                                <a href="index-2.html">Home Two</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#0">movies</a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="movie-grid.html">Movie Grid</a>
+                            </li>
+                            <li>
+                                <a href="movie-list.html">Movie List</a>
+                            </li>
+                            <li>
+                                <a href="movie-details.html">Movie Details</a>
+                            </li>
+                            <li>
+                                <a href="movie-details-2.html">Movie Details 2</a>
+                            </li>
+                            <li>
+                                <a href="movie-ticket-plan.html">Movie Ticket Plan</a>
+                            </li>
+                            <li>
+                                <a href="movie-seat-plan.html">Movie Seat Plan</a>
+                            </li>
+                            <li>
+                                <a href="movie-checkout.html">Movie Checkout</a>
+                            </li>
+                            <li>
+                                <a href="popcorn.html">Movie Food</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#0">events</a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="events.html">Events</a>
+                            </li>
+                            <li>
+                                <a href="event-details.html">Event Details</a>
+                            </li>
+                            <li>
+                                <a href="event-speaker.html">Event Speaker</a>
+                            </li>
+                            <li>
+                                <a href="event-ticket.html">Event Ticket</a>
+                            </li>
+                            <li>
+                                <a href="event-checkout.html">Event Checkout</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#0">sports</a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="sports.html">Sports</a>
+                            </li>
+                            <li>
+                                <a href="sport-details.html">Sport Details</a>
+                            </li>
+                            <li>
+                                <a href="sports-ticket.html">Sport Ticket</a>
+                            </li>
+                            <li>
+                                <a href="sports-checkout.html">Sport Checkout</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#0">pages</a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="about.html">About Us</a>
+                            </li>
+                            <li>
+                                <a href="apps-download.html">Apps Download</a>
+                            </li>
+                            <li>
+                                <a href="sign-in.html">Sign In</a>
+                            </li>
+                            <li>
+                                <a href="sign-up.html">Sign Up</a>
+                            </li>
+                            <li>
+                                <a href="404.html">404</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#0">blog</a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="blog.html">Blog</a>
+                            </li>
+                            <li>
+                                <a href="blog-details.html">Blog Single</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="contact.html">contact</a>
+                    </li>
+                    <li class="header-button pr-0">
+                        <a href="sign-up.html">join us</a>
+                    </li>
+                </ul>
+                <div class="header-bar d-lg-none">
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
             </div>
-        @endif
-        @if ($navigation->isNotEmpty())
-            <button type="button" class="mobile-menu-toggle" aria-controls="mobile-navigation" aria-expanded="false" hidden>
-                <span aria-hidden="true">☰</span> Menu
-            </button>
-        @endif
-    </div>
-    @if ($navigation->isNotEmpty())
-        <dialog class="mobile-navigation" id="mobile-navigation" aria-labelledby="mobile-menu-title">
-            <div class="mobile-menu-heading">
-                <strong id="mobile-menu-title">{{ config('app.name') }}</strong>
-                <form method="dialog"><button aria-label="Close menu" autofocus>×</button></form>
-            </div>
-            <nav aria-label="Mobile navigation">
-                @foreach ($navigation as $item)
-                    <a href="{{ $item['url'] }}" @if (! empty($item['active'])) aria-current="page" @endif>{{ $item['label'] }}</a>
-                @endforeach
-            </nav>
-        </dialog>
-    @endif
-</header>
+        </div>
+    </header>

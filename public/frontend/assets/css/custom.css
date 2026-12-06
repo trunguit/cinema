@@ -1,0 +1,897 @@
+/*
+ * Project styles on top of the template (main.css). Loaded after it, so a rule
+ * here wins over the template rule of the same specificity.
+ */
+
+/* ==========Home banner slider========== */
+
+/* The template dims .banner-bg to 30% and lays a dark blue sheet on top:
+   fine for a texture, too dark for a movie poster. Show the image fully
+   and keep only a soft shade behind the text so it stays readable. */
+.home-banner-slider .banner-bg {
+  opacity: 1;
+  background-size: cover;
+  background-position: center;
+}
+
+.home-banner-slider .banner-section::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 18, 50, 0.35) 0%,
+    rgba(0, 18, 50, 0.15) 35%,
+    rgba(0, 18, 50, 0.15) 65%,
+    rgba(0, 18, 50, 0.55) 100%
+  );
+}
+
+.home-banner-slider .banner-content .title,
+.home-banner-slider .banner-content p {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========Movie posters (home slider, movie page)========== */
+
+/* Posters come in different sizes: crop them all to the same 2:3 frame
+   so every card has the same image height. */
+.home-movies .movie-grid .movie-thumb a,
+.movie-list-page .movie-grid .movie-thumb a {
+  aspect-ratio: 2 / 3;
+}
+
+.home-movies .movie-grid .movie-thumb img,
+.movie-list-page .movie-grid .movie-thumb img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========Home movies========== */
+
+.home-movies .home-movie-meta {
+  margin: 0;
+  padding: 14px 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========Movie page========== */
+
+/* Four cards a row: a smaller title, kept to two lines so the cards stay level. */
+.movie-list-page .movie-grid .movie-content {
+  padding: 0 15px;
+}
+
+.movie-list-page .movie-grid .movie-content .title {
+  padding: 14px 0;
+  font-size: 16px;
+  line-height: 1.4;
+  min-height: calc(2 * 1.4em + 28px);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-list-page .movie-grid .movie-content p {
+  margin: 0;
+  padding: 10px 0 14px;
+  font-size: 14px;
+}
+
+/* ==========Movie detail page========== */
+
+.movie-detail-heading {
+  margin: 10px 0 30px;
+  padding-bottom: 14px;
+  font-size: 32px;
+  border-bottom: 2px solid #11326f;
+}
+
+.movie-detail-main {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.movie-detail-poster {
+  flex: 0 0 240px;
+}
+
+.movie-detail-poster img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.movie-detail-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.movie-detail-title {
+  margin: 0 0 20px;
+  padding-bottom: 20px;
+  font-size: 30px;
+  text-transform: uppercase;
+  border-bottom: 1px dashed #11326f;
+}
+
+.movie-detail-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 10px;
+  margin: 0 0 20px;
+}
+
+.movie-detail-facts dt {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.movie-detail-facts dd {
+  margin: 0;
+}
+
+.movie-detail-facts .movie-detail-rated {
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.movie-detail-badge {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 4px 10px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #e50914;
+  border-radius: 4px;
+}
+
+.movie-detail-buy {
+  width: auto;
+  text-transform: uppercase;
+  border: 0;
+  cursor: pointer;
+}
+
+.movie-detail-tabs {
+  margin-top: 50px;
+}
+
+.movie-detail-tabs .tab-menu {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.movie-detail-tabs .tab-menu li {
+  padding: 8px 28px;
+  cursor: pointer;
+  font-weight: 600;
+  border: 1px solid #11326f;
+  border-radius: 25px;
+}
+
+.movie-detail-tabs .tab-menu li.active {
+  color: #ffffff;
+  background: #11326f;
+}
+
+.movie-detail-content {
+  line-height: 1.8;
+}
+
+.movie-detail-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.movie-detail-trailer {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+}
+
+.movie-detail-trailer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 5px;
+}
+
+@media (max-width: 767px) {
+  .movie-detail-main {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .movie-detail-poster {
+    flex-basis: auto;
+    width: 220px;
+    max-width: 100%;
+  }
+
+  .movie-detail-title {
+    font-size: 24px;
+  }
+}
+
+/* ==========Breadcrumb========== */
+
+.page-breadcrumb {
+  margin-bottom: 30px;
+}
+
+.page-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.page-breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+/* The separator is drawn here, so the list holds only real links. */
+.page-breadcrumb li + li::before {
+  content: "\203A";
+  margin: 0 12px;
+  font-size: 18px;
+  opacity: 0.6;
+}
+
+.page-breadcrumb a {
+  color: #dbe2fb;
+}
+
+.page-breadcrumb a:hover {
+  color: #31d7a9;
+}
+
+.page-breadcrumb .page-breadcrumb-current {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ==========Showtime popup ("Mua vé")========== */
+
+.showtime-modal .modal-dialog {
+  max-width: 1140px;
+  width: calc(100% - 30px);
+  margin: 40px auto;
+}
+
+.showtime-modal .modal-content {
+  position: relative;
+  padding: 30px;
+  color: #dbe2fb;
+  background: #001232;
+  border: 1px solid #11326f;
+  border-radius: 8px;
+}
+
+.showtime-modal-close {
+  width: auto;
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+  color: #ffffff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.showtime-modal-title {
+  margin: 0 30px 20px 0;
+  font-size: 22px;
+}
+
+.showtime-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #11326f;
+}
+
+.showtime-picker:empty {
+  display: none;
+}
+
+/* main.css stretches every <button> to 100%: chips take the width of their text. */
+.showtime-chip {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  font-size: 15px;
+  color: #dbe2fb;
+  background: transparent;
+  border: 1px solid #11326f;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all ease 0.2s;
+}
+
+.showtime-chip:hover {
+  border-color: #31d7a9;
+}
+
+.showtime-chip.active {
+  color: #ffffff;
+  background: #11326f;
+  border-color: #31d7a9;
+}
+
+.showtime-dates .showtime-chip {
+  padding: 4px 10px;
+}
+
+.showtime-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.showtime-date-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.showtime-date-day {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.showtime-cinema {
+  padding: 18px 0;
+  border-bottom: 1px dashed #11326f;
+}
+
+.showtime-cinema:last-child {
+  border-bottom: 0;
+}
+
+.showtime-cinema-name {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.showtime-cinema-address {
+  margin: 0 0 12px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.showtime-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.showtime-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+  padding: 8px 14px;
+  color: #ffffff;
+  border: 1px solid #31d7a9;
+  border-radius: 5px;
+}
+
+.showtime-slot:hover {
+  color: #001232;
+  background: #31d7a9;
+}
+
+.showtime-slot-time {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.showtime-slot-room {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.showtime-message {
+  margin: 20px 0;
+  text-align: center;
+}
+
+@media (max-width: 575px) {
+  .showtime-modal .modal-content {
+    padding: 20px 15px;
+  }
+
+  .showtime-date-day {
+    font-size: 18px;
+  }
+}
+
+/* ==========Seat page========== */
+
+.booking-seat-plan .screen-area .subtitle {
+  margin-bottom: 15px;
+  text-transform: none;
+}
+
+.booking-seat-plan .seat-area .seat-line ul.seat--area {
+  justify-content: center;
+}
+
+.booking-seat-plan .seat-area .seat-line ul .front-seat ul {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+
+.booking-seat-plan .single-seat img {
+  transition: transform ease 0.15s;
+}
+
+.booking-seat-plan .seat-available:hover img,
+.booking-seat-plan .seat-available:focus img {
+  transform: scale(1.1);
+}
+
+.booking-seat-plan .seat-available:focus {
+  outline: none;
+}
+
+/* VIP seats: the same single seat, tinted gold. */
+.booking-seat-plan .seat-vip:not(.selected) img,
+.seat-legend .seat-vip img {
+  filter: sepia(1) saturate(5) hue-rotate(5deg) brightness(1.05);
+}
+
+.booking-seat-plan .seat-available.selected .sit-num {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* A seat turned off in the admin: keep its place in the row, show nothing. */
+.booking-seat-plan .seat-gap {
+  cursor: default;
+  visibility: hidden;
+}
+
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 10px 0 40px;
+}
+
+.seat-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+}
+
+.seat-legend img {
+  width: 28px;
+}
+
+.booking-seat-plan .proceed-to-book .custom-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========Booking: messages========== */
+
+.booking-alert {
+  margin-bottom: 25px;
+  padding: 14px 20px;
+  color: #ffffff;
+  background: rgba(229, 9, 20, 0.2);
+  border: 1px solid #e50914;
+  border-radius: 5px;
+}
+
+.booking-alert-success {
+  background: rgba(49, 215, 169, 0.15);
+  border-color: #31d7a9;
+}
+
+/* Seat paid or held by someone else. */
+.booking-seat-plan .seat-sold {
+  cursor: not-allowed;
+}
+
+.booking-seat-plan .proceed-to-book button.custom-button {
+  width: auto;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ==========Booking: checkout========== */
+
+.checkout-box {
+  margin-bottom: 30px;
+  background: #032055;
+  border: 1px solid #11326f;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.checkout-box-title {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 24px;
+  text-align: center;
+  text-transform: uppercase;
+  background: #001232;
+}
+
+.checkout-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 25px;
+}
+
+.checkout-head p {
+  margin: 0 0 4px;
+}
+
+.checkout-head-place {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.checkout-countdown {
+  text-align: center;
+}
+
+.checkout-countdown-label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.checkout-countdown-boxes {
+  display: flex;
+  gap: 10px;
+}
+
+.checkout-countdown-boxes div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+  padding: 8px;
+  background: #001232;
+  border-radius: 5px;
+}
+
+.checkout-countdown-boxes strong {
+  min-width: 44px;
+  padding: 6px 8px;
+  font-size: 20px;
+  color: #ffffff;
+  background: #e50914;
+  border-radius: 4px;
+}
+
+.checkout-countdown-boxes span {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.checkout-section-title {
+  margin: 0;
+  padding: 12px 20px;
+  font-size: 20px;
+  text-align: center;
+  background: #001232;
+}
+
+.checkout-products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  padding: 25px;
+}
+
+.checkout-product {
+  display: flex;
+  gap: 20px;
+}
+
+.checkout-product-thumb {
+  flex: 0 0 160px;
+}
+
+.checkout-product-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.checkout-product-name {
+  margin: 0 0 8px;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.checkout-product-desc {
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.checkout-product-desc p {
+  margin: 0;
+}
+
+.checkout-product-price {
+  margin: 0 0 10px;
+}
+
+.checkout-product-price strong {
+  color: #ffffff;
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-control button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 18px;
+  color: #ffffff;
+  background: #e50914;
+  border: 0;
+  cursor: pointer;
+}
+
+.qty-control input {
+  width: 56px;
+  height: 34px;
+  padding: 0 4px;
+  text-align: center;
+  color: #ffffff;
+  background: #001232;
+  border-color: #11326f;
+  -moz-appearance: textfield;
+}
+
+.qty-control input::-webkit-outer-spin-button,
+.qty-control input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.checkout-summary {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 1fr;
+  gap: 30px;
+  padding: 25px;
+  background: #001232;
+  border: 1px dashed #31d7a9;
+  border-radius: 8px;
+}
+
+.checkout-summary-movie {
+  display: flex;
+  gap: 15px;
+}
+
+.checkout-summary-movie img {
+  width: 90px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.checkout-summary-movie h5 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.checkout-summary-movie p {
+  margin: 0;
+}
+
+.checkout-summary-facts,
+.checkout-summary-money {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 15px;
+  margin: 0;
+}
+
+.checkout-summary-facts dd,
+.checkout-summary-money dd {
+  margin: 0;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.checkout-summary-money dd {
+  text-align: right;
+}
+
+.checkout-seat-type {
+  display: block;
+}
+
+.checkout-summary-lines {
+  grid-column: 1 / -1;
+  font-weight: 400 !important;
+  font-size: 14px;
+}
+
+.checkout-summary-lines span {
+  display: block;
+}
+
+.checkout-summary-total {
+  padding-top: 8px;
+  font-size: 20px;
+  color: #31d7a9 !important;
+  border-top: 1px solid #11326f;
+}
+
+.checkout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.checkout-actions .custom-button {
+  width: auto;
+  border: 0;
+  cursor: pointer;
+}
+
+.checkout-actions .checkout-cancel {
+  background: transparent;
+  border: 1px solid #11326f;
+}
+
+@media (max-width: 991px) {
+  .checkout-products,
+  .checkout-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575px) {
+  .checkout-product-thumb {
+    flex-basis: 100px;
+  }
+}
+
+/* ==========Booking: payment step========== */
+
+.booking-checkout .checkout-widget .payment-option li a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-qr-icon {
+  font-size: 40px;
+}
+
+.booking-checkout .checkout-contact-form input {
+  color: #ffffff;
+}
+
+.booking-field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #ff6b6b;
+}
+
+.booking-qr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+  margin: 25px 0 15px;
+}
+
+.booking-qr img {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.booking-qr-info,
+.booking-contact {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.booking-qr-info dd,
+.booking-contact dd {
+  margin: 0;
+  font-weight: 600;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.booking-qr-amount {
+  font-size: 20px;
+  color: #31d7a9 !important;
+}
+
+.booking-qr-content {
+  letter-spacing: 1px;
+}
+
+.booking-payment-waiting {
+  margin: 15px 0 0;
+  color: #31d7a9;
+  font-weight: 600;
+}
+
+.booking-ticket-code {
+  font-size: 18px;
+}
+
+.booking-ticket-code strong {
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #31d7a9;
+}
+
+.booking-contact {
+  margin-bottom: 20px;
+}
+
+.booking-countdown-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.booking-checkout .booking-summery .info {
+  gap: 10px;
+}
+
+.booking-checkout .proceed-area .back-button {
+  width: auto;
+  border: 0;
+  cursor: pointer;
+}

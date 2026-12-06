@@ -56,6 +56,7 @@
                         <input type="hidden" name="{{ $key }}" value="{{ $value }}">
                     @endif
                 @endforeach
+                @yield('list-filters')
                 <div class="relative">
                     <label for="{{ $module }}-search" class="sr-only">Tìm theo tên</label>
                     <i class="ph ph-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true"></i>

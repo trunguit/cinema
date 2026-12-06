@@ -164,7 +164,7 @@
         thumb.className = 'media-thumb';
         if (entry.previewUrl) {
             const image = element('img');
-            image.src = entry.previewUrl;
+            image.src = entry.originalUrl || entry.previewUrl;
             image.alt = '';
             image.loading = 'lazy';
             thumb.append(image);
